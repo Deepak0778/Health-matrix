@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diabetes Prediction - Health Matrix</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            /* Modern Health-Tech Color Palette */
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --primary-dark: #4c63d2;
+            --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --accent-mint: #4ecdc4;
+            --accent-coral: #ff6b6b;
+            --neutral-light: #f8fafc;
+            --neutral-medium: #64748b;
+            --neutral-dark: #1e293b;
+            --card-bg: #ffffff;
+            --shadow-light: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-medium: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --shadow-hover: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Navbar */
+        .navbar {
+            background: var(--primary-gradient);
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: var(--shadow-light);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .navbar::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+            opacity: 0.3;
+        }
+
+        .navbar .logo {
+            position: relative;
+            z-index: 1;
+        }
+
+        .navbar .logo a {
+            color: white;
+            font-size: 1.8em;
+            font-weight: 700;
+            text-decoration: none;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .navbar .logo a:hover {
+            transform: scale(1.05);
+        }
+
+        .navbar .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .navbar .nav-links a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            backdrop-filter: blur(10px);
+        }
+
+        .navbar .nav-links a:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--neutral-light);
+            color: var(--neutral-dark);
+            line-height: 1.6;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.9), rgba(118, 75, 162, 0.9)),
+                        url('https://images.unsplash.com/photo-1576765607924-4ca3b74b69a0?ixlib=rb-4.0.3') no-repeat center center/cover;
+            color: white;
+            text-align: center;
+            padding: 100px 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 20% 80%, rgba(240, 147, 251, 0.3) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, rgba(76, 205, 196, 0.3) 0%, transparent 50%);
+            animation: float 20s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(2deg); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 2.8em;
+            margin-bottom: 20px;
+            font-weight: 800;
+            text-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero p {
+            font-size: 1.2em;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Prediction Section */
+        .prediction-section {
+            padding: 80px 40px;
+            background: linear-gradient(180deg, var(--neutral-light) 0%, #ffffff 100%);
+        }
+
+        .prediction-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .prediction-form {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: var(--shadow-light);
+            margin-bottom: 40px;
+            border: 1px solid rgba(102, 126, 234, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .prediction-form::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--primary-gradient);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: var(--neutral-dark);
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 14px 20px;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 1em;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--accent-mint);
+            box-shadow: 0 0 0 3px rgba(78, 205, 196, 0.2);
+        }
+
+        .submit-btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background: var(--primary-gradient);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow-medium);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-hover);
+            filter: brightness(1.1);
+        }
+
+        /* Result Section */
+        .result {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: var(--shadow-light);
+            border-left: 5px solid var(--accent-mint);
+            margin-top: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .result h3 {
+            color: var(--primary-dark);
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+
+        .result p {
+            color: var(--neutral-medium);
+            margin-bottom: 10px;
+            line-height: 1.7;
+        }
+
+        .result strong {
+            color: var(--neutral-dark);
+            font-weight: 700;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero {
+                padding: 80px 20px;
+            }
+
+            .hero h1 {
+                font-size: 2.2em;
+            }
+
+            .prediction-section {
+                padding: 60px 20px;
+            }
+
+            .prediction-form {
+                padding: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <a href="{{ url_for('home') }}">HealthMatrix</a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="{{ url_for('home') }}">Home</a></li>
+                <li><a href="{{ url_for('about') }}">About</a></li>
+                <li><a href="#">Predictions</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Parkinson's Risk Prediction</h1>
+            <p>Enter your health information to assess your risk of developing parkinson's.</p>
+        </div>
+    </section>
+
+    <!-- Prediction Form Section -->
+    <section class="prediction-section">
+        <div class="prediction-container">
+            <form class="prediction-form" method="POST" action="{{ url_for('parkinsons') }}">
+             
+
+    <div class="form-group">
+        <label for="MDVP_Fo_Hz">MDVP:Fo(Hz)</label>
+        <input type="number" id="MDVP_Fo_Hz" name="MDVP_Fo_Hz" required step="any" placeholder="Enter MDVP:Fo(Hz)">
+    </div>
+
+    <div class="form-group">
+        <label for="MDVP_Fhi_Hz">MDVP:Fhi(Hz)</label>
+        <input type="number" id="MDVP_Fhi_Hz" name="MDVP_Fhi_Hz" required step="any" placeholder="Enter MDVP:Fhi(Hz)">
+    </div>
+
+    <div class="form-group">
+        <label for="MDVP_Flo_Hz">MDVP:Flo(Hz)</label>
+        <input type="number" id="MDVP_Flo_Hz" name="MDVP_Flo_Hz" required step="any" placeholder="Enter MDVP:Flo(Hz)">
+    </div>
+
+    <div class="form-group">
+        <label for="MDVP_Jitter_percent">MDVP:Jitter(%)</label>
+        <input type="number" id="MDVP_Jitter_percent" name="MDVP_Jitter_percent" required step="any" placeholder="Enter MDVP:Jitter(%)">
+    </div>
+
+    <div class="form-group">
+        <label for="MDVP_Jitter_Abs">MDVP:Jitter(Abs)</label>
+        <input type="number" id="MDVP_Jitter_Abs" name="MDVP_Jitter_Abs" required step="any" placeholder="Enter MDVP:Jitter(Abs)">
+    </div>
+
+    <div class="form-group">
+        <label for="MDVP_RAP">MDVP:RAP</label>
+        <input type="number" id="MDVP_RAP" name="MDVP_RAP" required step="any" placeholder="Enter MDVP:RAP">
+    </div>
+
+    <div class="form-group">
+        <label for="MDVP_PPQ">MDVP:PPQ</label>
+        <input type="number" id="MDVP_PPQ" name="MDVP_PPQ" required step="any" placeholder="Enter MDVP:PPQ">
+    </div>
+
+    <div class="form-group">
+        <label for="Jitter_DDP">Jitter:DDP</label>
+        <input type="number" id="Jitter_DDP" name="Jitter_DDP" required step="any" placeholder="Enter Jitter:DDP">
+    </div>
+
+    <div class="form-group">
+        <label for="MDVP_Shimmer">MDVP:Shimmer</label>
+        <input type="number" id="MDVP_Shimmer" name="MDVP_Shimmer" required step="any" placeholder="Enter MDVP:Shimmer">
+    </div>
+
+    <div class="form-group">
+        <label for="MDVP_Shimmer_dB">MDVP:Shimmer(dB)</label>
+        <input type="number" id="MDVP_Shimmer_dB" name="MDVP_Shimmer_dB" required step="any" placeholder="Enter MDVP:Shimmer(dB)">
+    </div>
+
+    <div class="form-group">
+        <label for="Shimmer_APQ3">Shimmer:APQ3</label>
+        <input type="number" id="Shimmer_APQ3" name="Shimmer_APQ3" required step="any" placeholder="Enter Shimmer:APQ3">
+    </div>
+
+    <div class="form-group">
+        <label for="Shimmer_APQ5">Shimmer:APQ5</label>
+        <input type="number" id="Shimmer_APQ5" name="Shimmer_APQ5" required step="any" placeholder="Enter Shimmer:APQ5">
+    </div>
+
+    <div class="form-group">
+        <label for="MDVP_APQ">MDVP:APQ</label>
+        <input type="number" id="MDVP_APQ" name="MDVP_APQ" required step="any" placeholder="Enter MDVP:APQ">
+    </div>
+
+    <div class="form-group">
+        <label for="Shimmer_DDA">Shimmer:DDA</label>
+        <input type="number" id="Shimmer_DDA" name="Shimmer_DDA" required step="any" placeholder="Enter Shimmer:DDA">
+    </div>
+
+    <div class="form-group">
+        <label for="NHR">NHR</label>
+        <input type="number" id="NHR" name="NHR" required step="any" placeholder="Enter NHR">
+    </div>
+
+    <div class="form-group">
+        <label for="HNR">HNR</label>
+        <input type="number" id="HNR" name="HNR" required step="any" placeholder="Enter HNR">
+    </div>
+
+    <div class="form-group">
+        <label for="RPDE">RPDE</label>
+        <input type="number" id="RPDE" name="RPDE" required step="any" placeholder="Enter RPDE">
+    </div>
+
+    <div class="form-group">
+        <label for="DFA">DFA</label>
+        <input type="number" id="DFA" name="DFA" required step="any" placeholder="Enter DFA">
+    </div>
+
+    <div class="form-group">
+        <label for="spread1">spread1</label>
+        <input type="number" id="spread1" name="spread1" required step="any" placeholder="Enter spread1">
+    </div>
+
+    <div class="form-group">
+        <label for="spread2">spread2</label>
+        <input type="number" id="spread2" name="spread2" required step="any" placeholder="Enter spread2">
+    </div>
+
+    <div class="form-group">
+        <label for="D2">D2</label>
+        <input type="number" id="D2" name="D2" required step="any" placeholder="Enter D2">
+    </div>
+
+    <div class="form-group">
+        <label for="PPE">PPE</label>
+        <input type="number" id="PPE" name="PPE" required step="any" placeholder="Enter PPE">
+    </div>
+
+    <button type="submit" class="submit-btn">Predict Parkinson's Risk</button>
+</form>
+   
+    
+            
+            {% if prediction %}
+            <div class="result">
+                <h3>Prediction Result</h3>
+                <p>Risk of diabetes: <strong>{{ prediction }}%</strong></p>
+                <p>{{ recommendation }}</p>
+            </div>
+            {% endif %}
+
+            {% if error %}
+            <div class="result" style="border-left-color: var(--accent-coral);">
+                <h3>Error</h3>
+                <p>{{ error }}</p>
+            </div>
+            {% endif %}
+        </div>
+    </section>
+
+    <!-- Footer (same as home.html) -->
+    <footer>
+        <p>© 2025 HealthMatrix Technologies. All rights reserved.</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Health Matrix - Home</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Modern Health-Tech Color Palette */
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --primary-dark: #4c63d2;
+            --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --accent-mint: #4ecdc4;
+            --accent-coral: #ff6b6b;
+            --accent-purple: #a78bfa;
+            --accent-blue: #60a5fa;
+            --neutral-light: #f8fafc;
+            --neutral-medium: #64748b;
+            --neutral-dark: #1e293b;
+            --card-bg: #ffffff;
+            --shadow-light: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-medium: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --shadow-hover: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--neutral-light);
+            color: var(--neutral-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Enhanced Navbar */
+        .navbar {
+            background: var(--primary-gradient);
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: var(--shadow-light);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+
+        .navbar::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+            opacity: 0.3;
+        }
+
+        .navbar.scrolled {
+            box-shadow: var(--shadow-medium);
+        }
+
+        .navbar .logo {
+            position: relative;
+            z-index: 1;
+        }
+
+        .navbar .logo a {
+            color: white;
+            font-size: 1.8em;
+            font-weight: 700;
+            text-decoration: none;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .navbar .logo a:hover {
+            transform: scale(1.05);
+        }
+
+        .navbar .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .navbar .nav-links a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            backdrop-filter: blur(10px);
+        }
+
+        .navbar .nav-links a:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.9), rgba(118, 75, 162, 0.9)),
+                        url('https://images.unsplash.com/photo-1559757148-5c350d0d3c56?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80') center/cover;
+            color: white;
+            text-align: center;
+            padding: 120px 40px 100px;
+            position: relative;
+            overflow: hidden;
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 20% 80%, rgba(240, 147, 251, 0.3) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, rgba(78, 205, 196, 0.3) 0%, transparent 50%);
+            animation: floatingSphere 20s ease-in-out infinite;
+        }
+
+        @keyframes floatingSphere {
+            0%, 100% { transform: translateY(0px) rotate(0deg); opacity: 0.3; }
+            50% { transform: translateY(-20px) rotate(2deg); opacity: 0.5; }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 25px;
+            font-weight: 800;
+            text-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+            animation: heroFadeInUp 1s ease-out;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(135deg, #fbbf24, #f59e0b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        @keyframes heroFadeInUp {
+            from { 
+                opacity: 0; 
+                transform: translateY(30px); 
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0); 
+            }
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 35px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+            font-weight: 300;
+            opacity: 0.95;
+            animation: heroFadeInUp 1s ease-out 0.2s both;
+        }
+
+        .hero .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px 40px;
+            background: rgba(255, 255, 255, 0.95);
+            color: var(--primary-dark);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow-medium);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            animation: heroFadeInUp 1s ease-out 0.4s both;
+        }
+
+        .hero .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-hover);
+            background: white;
+        }
+
+        /* Services Section */
+        .services {
+            padding: 100px 40px;
+            background: linear-gradient(180deg, var(--neutral-light) 0%, #ffffff 100%);
+            position: relative;
+        }
+
+        .services h2 {
+            margin-bottom: 70px;
+            font-size: 3rem;
+            font-weight: 800;
+            text-align: center;
+            color: var(--neutral-dark);
+            position: relative;
+            letter-spacing: -0.02em;
+        }
+
+        .services h2::after {
+            content: '';
+            width: 100px;
+            height: 5px;
+            background: var(--secondary-gradient);
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 3px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 35px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .service-box {
+            background: var(--card-bg);
+            padding: 45px;
+            border-radius: 20px;
+            box-shadow: var(--shadow-light);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(102, 126, 234, 0.1);
+            text-align: left;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+
+        .service-box:nth-child(1) { animation-delay: 0.1s; }
+        .service-box:nth-child(2) { animation-delay: 0.2s; }
+        .service-box:nth-child(3) { animation-delay: 0.3s; }
+        .service-box:nth-child(4) { animation-delay: 0.4s; }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .service-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            transition: height 0.3s ease;
+        }
+
+        .service-box:nth-child(1)::before {
+            background: var(--primary-gradient);
+        }
+
+        .service-box:nth-child(2)::before {
+            background: var(--secondary-gradient);
+        }
+
+        .service-box:nth-child(3)::before {
+            background: linear-gradient(135deg, var(--accent-mint) 0%, #3ab0a8 100%);
+        }
+
+        .service-box:nth-child(4)::before {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        }
+
+        .service-box:hover::before {
+            height: 10px;
+        }
+
+        .service-box:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+            border-color: rgba(102, 126, 234, 0.2);
+        }
+
+        .service-box h3 {
+            color: var(--neutral-dark);
+            margin-bottom: 20px;
+            font-size: 1.6rem;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+        }
+
+        .service-box p {
+            color: var(--neutral-medium);
+            font-size: 1.05rem;
+            line-height: 1.8;
+            margin-bottom: 30px;
+            font-weight: 400;
+        }
+
+        /* Predict Button */
+        .predict-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 32px;
+            background: var(--secondary-gradient);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow-medium);
+            border: none;
+            cursor: pointer;
+        }
+
+        .predict-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+            filter: brightness(1.1);
+        }
+
+        .service-box:nth-child(1) .predict-btn {
+            background: var(--primary-gradient);
+        }
+
+        .service-box:nth-child(3) .predict-btn {
+            background: linear-gradient(135deg, var(--accent-mint) 0%, #3ab0a8 100%);
+        }
+
+        .service-box:nth-child(4) .predict-btn {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--neutral-dark) 0%, #1e293b 100%);
+            color: white;
+            padding: 50px 40px 35px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+        }
+
+        footer p {
+            font-size: 1rem;
+            font-weight: 400;
+            opacity: 0.8;
+            letter-spacing: 0.5px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .services-grid {
+                gap: 30px;
+            }
+            
+            .service-box {
+                padding: 40px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 15px 25px;
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .navbar .nav-links {
+                gap: 15px;
+            }
+
+            .hero {
+                padding: 100px 25px 80px;
+                min-height: 75vh;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+            }
+
+            .services {
+                padding: 80px 25px;
+            }
+
+            .services h2 {
+                font-size: 2.5rem;
+                margin-bottom: 60px;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .service-box {
+                padding: 35px 30px;
+            }
+
+            footer {
+                padding: 40px 25px 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <a href="{{ url_for('home') }}">HealthMatrix</a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="{{ url_for('home') }}">Home</a></li>
+                <li><a href="{{ url_for('about') }}">About</a></li>
+                <li><a href="#">Predictions</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Empowering Health Decisions with <span>AI</span></h1>
+            <p>Predict diseases and estimate insurance costs instantly using our cutting-edge AI-powered platform.</p>
+            <a href="#services" class="btn">
+                <i class="fas fa-chart-line"></i>
+                Explore Predictions
+            </a>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <h2>Our AI Predictions</h2>
+        <div class="services-grid">
+            <!-- Diabetes Prediction -->
+            <div class="service-box">
+                <h3>Diabetes Prediction</h3>
+                <p>Advanced machine learning algorithms analyze your health parameters to assess diabetes risk with high accuracy and provide personalized insights.</p>
+                <a href="{{ url_for('diabetes') }}" class="predict-btn">Predict Now</a>
+            </div>
+
+            <!-- Heart Disease Prediction -->
+            <div class="service-box">
+                <h3>Heart Disease Prediction</h3>
+                <p>Comprehensive cardiovascular risk assessment using AI to predict potential heart disease based on multiple clinical factors and lifestyle indicators.</p>
+                <a href="{{ url_for('heart') }}" class="predict-btn">Predict Now</a>
+            </div>
+
+            <!-- Parkinson's Prediction -->
+            <div class="service-box">
+                <h3>Parkinson's Prediction</h3>
+                <p>Early detection system leveraging AI to identify Parkinson's disease patterns through comprehensive health data analysis and biomarker evaluation.</p>
+                <a href="{{ url_for('parkinsons') }}" class="predict-btn">Predict Now</a>
+            </div>
+
+            <!-- Insurance Cost Estimation -->
+            <div class="service-box">
+                <h3>Insurance Cost Estimation</h3>
+                <p>Smart estimation of health insurance premiums using AI-driven analysis of your health profile, demographics, and risk assessment factors.</p>
+                <a href="{{ url_for('insurance') }}" class="predict-btn">Estimate Now</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2025 HealthMatrix Technologies. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Enhanced navbar scroll effect
+        window.addEventListener('scroll', function() {
+            var navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                var target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
